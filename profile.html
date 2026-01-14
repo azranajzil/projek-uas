@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Sekolah | SMA Harapan Bangsa</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #004aad;
+            --secondary-color: #ffc107;
+            --dark-color: #1a1a1a;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+            padding-top: 76px; /* Offset for fixed navbar */
+        }
+
+        /* Navbar (Sama dengan Index) */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background-color: #fff;
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #555 !important;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+
+        .btn-daftar {
+            background-color: var(--primary-color);
+            color: white !important;
+            border-radius: 50px;
+            padding: 8px 25px;
+            transition: transform 0.3s;
+        }
+
+        .btn-daftar:hover {
+            transform: translateY(-2px);
+            background-color: #003380;
+        }
+
+        /* Page Header (Breadcrumb Style) */
+        .page-header {
+            background: linear-gradient(rgba(0, 74, 173, 0.9), rgba(0, 30, 80, 0.9)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .breadcrumb {
+            justify-content: center;
+            background: transparent;
+        }
+
+        .breadcrumb-item a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Visi Misi Cards */
+        .visi-misi-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            height: 100%;
+            transition: transform 0.3s;
+        }
+
+        .visi-misi-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .vm-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(0, 74, 173, 0.1);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        /* Timeline Sejarah */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--primary-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: white;
+            border: 4px solid var(--secondary-color);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::after {
+            right: -10px;
+        }
+
+        .right::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            position: relative;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Responsive Timeline */
+        @media screen and (max-width: 600px) {
+            .timeline::after { left: 31px; }
+            .timeline-container { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-container::after { left: 21px; }
+            .left::after, .right::after { left: 21px; }
+            .right { left: 0%; }
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary-color);
+            margin: 10px auto 0;
+        }
+
+        /* Footer (Sama dengan Index) */
+        footer {
+            background-color: var(--dark-color);
+            color: #bbb;
+            padding-top: 60px;
+        }
+
+        footer h5 {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+        
+        footer a { color: #bbb; text-decoration: none; }
+        footer a:hover { color: var(--secondary-color); }
+        
+        .social-icons a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            transition: background 0.3s;
+        }
+        
+        .social-icons a:hover { background: var(--primary-color); }
+        .copyright { background-color: #111; padding: 20px 0; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <!-- Perhatikan link href berubah menjadi nama file -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-graduation-cap me-2"></i>SMA Harapan Bangsa
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <!-- Link Home mengarah ke index.html -->
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <!-- Link Profil aktif -->
+                    <li class="nav-item"><a class="nav-link active" href="profile.html">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link" href="akademik.html">Akademik</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="#" class="btn btn-daftar shadow-sm">Daftar Sekarang</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Profil Sekolah</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Profil</li>
+                </ol>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Identitas & Sambutan Lengkap -->
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0">
+                    <div class="position-relative">
+                        <img src="https://images.unsplash.com/photo-1544531320-98514ea28918?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Kepala Sekolah" class="img-fluid rounded shadow-lg">
+                        <div class="bg-warning position-absolute bottom-0 start-0 p-3 rounded-end text-white fw-bold shadow">
+                            Dr. Budi Santoso, M.Pd
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 ps-lg-5">
+                    <h5 class="text-primary text-uppercase fw-bold">Tentang Kami</h5>
+                    <h2 class="fw-bold mb-4">Dedikasi Untuk Pendidikan Indonesia</h2>
+                    <p class="lead text-dark">SMA Harapan Bangsa berdiri sejak tahun 1990 dengan semangat mencerdaskan kehidupan bangsa.</p>
+                    <p class="text-secondary">Kami percaya bahwa pendidikan bukan hanya tentang nilai akademis, tetapi juga pembentukan karakter. Kurikulum kami dirancang untuk menyeimbangkan hard skill dan soft skill siswa, didukung oleh lingkungan belajar yang asri dan fasilitas teknologi terkini.</p>
+                    <p class="text-secondary">Sekolah ini telah terakreditasi A dan memiliki kerjasama dengan berbagai universitas terkemuka baik di dalam maupun luar negeri.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-2 fa-lg"></i>
+                                <span>Akreditasi A (Unggul)</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-2 fa-lg"></i>
+                                <span>Kurikulum Merdeka</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-2 fa-lg"></i>
+                                <span>Green School Concept</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-2 fa-lg"></i>
+                                <span>Bilingual Class Available</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visi & Misi -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Visi & Misi</h2>
+                <p class="text-muted mt-2">Landasan dan tujuan pergerakan kami</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card visi-misi-card p-4 text-center">
+                        <div class="card-body">
+                            <div class="vm-icon mx-auto">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <h3 class="h4 fw-bold mb-3">Visi</h3>
+                            <p class="text-muted">"Menjadi sekolah unggulan yang menghasilkan lulusan berkarakter, cerdas, kompetitif, dan berwawasan global berlandaskan iman dan takwa."</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-8">
+                    <div class="card visi-misi-card p-4">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="vm-icon me-3" style="width: 50px; height: 50px; font-size: 1.2rem;">
+                                    <i class="fas fa-bullseye"></i>
+                                </div>
+                                <h3 class="h4 fw-bold mb-0">Misi</h3>
+                            </div>
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item bg-transparent border-0 ps-0"><i class="fas fa-angle-right text-primary me-2"></i> Menyelenggarakan pendidikan yang berkualitas dan berstandar internasional.</li>
+                                <li class="list-group-item bg-transparent border-0 ps-0"><i class="fas fa-angle-right text-primary me-2"></i> Mengembangkan potensi siswa secara optimal melalui kegiatan akademik dan non-akademik.</li>
+                                <li class="list-group-item bg-transparent border-0 ps-0"><i class="fas fa-angle-right text-primary me-2"></i> Menanamkan nilai-nilai religius, moral, dan etika dalam kehidupan sehari-hari.</li>
+                                <li class="list-group-item bg-transparent border-0 ps-0"><i class="fas fa-angle-right text-primary me-2"></i> Meningkatkan kompetensi tenaga pendidik dan kependidikan secara berkelanjutan.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sejarah Timeline -->
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="section-title">
+                <h2>Sejarah Sekolah</h2>
+                <p class="text-muted mt-2">Perjalanan kami dari masa ke masa</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-container left">
+                    <div class="timeline-content">
+                        <h4 class="fw-bold text-primary">1990</h4>
+                        <p>SMA Harapan Bangsa didirikan oleh Yayasan Harapan Pertiwi dengan angkatan pertama sebanyak 40 siswa.</p>
+                    </div>
+                </div>
+                <div class="timeline-container right">
+                    <div class="timeline-content">
+                        <h4 class="fw-bold text-primary">2000</h4>
+                        <p>Mendapatkan Akreditasi A untuk pertama kalinya dan meresmikan gedung laboratorium terpadu.</p>
+                    </div>
+                </div>
+                <div class="timeline-container left">
+                    <div class="timeline-content">
+                        <h4 class="fw-bold text-primary">2010</h4>
+                        <p>Membuka program kelas Internasional dan menjalin kerjasama dengan sekolah di Jepang dan Australia.</p>
+                    </div>
+                </div>
+                <div class="timeline-container right">
+                    <div class="timeline-content">
+                        <h4 class="fw-bold text-primary">2023</h4>
+                        <p>Ditetapkan sebagai Sekolah Penggerak dan menerapkan Kurikulum Merdeka dengan fasilitas digital penuh.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white"><i class="fas fa-graduation-cap me-2"></i>SMA Harapan Bangsa</h5>
+                    <p class="small">Mendidik dengan hati, mengajar dengan kompetensi. Bergabunglah bersama kami untuk masa depan yang lebih cerah.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="instagram.html"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5>Navigasi Cepat</h5>
+                    <ul class="list-unstyled text-muted">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="profile.html">Profil Sekolah</a></li>
+                        <li><a href="#">Program Akademik</a></li>
+                        <li><a href="#">Info PPDB</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <h5>Kontak Kami</h5>
+                    <ul class="list-unstyled text-muted">
+                        <li><i class="fas fa-map-marker-alt me-2 text-warning"></i> Jl. Pendidikan No. 123, Jakarta Selatan</li>
+                        <li><i class="fas fa-phone me-2 text-warning"></i> (021) 555-0123</li>
+                        <li><i class="fas fa-envelope me-2 text-warning"></i> info@smaharapanbangsa.sch.id</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="copyright text-center">
+            <div class="container">
+                <small>&copy; 2024 SMA Harapan Bangsa. All Rights Reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

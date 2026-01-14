@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akademik | SMA Harapan Bangsa</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #004aad;
+            --secondary-color: #ffc107;
+            --dark-color: #1a1a1a;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            overflow-x: hidden;
+            padding-top: 76px;
+        }
+
+        /* Navbar */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background-color: #fff;
+            padding: 15px 0;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--primary-color) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            color: #555 !important;
+            margin-left: 15px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+        }
+
+        .btn-daftar {
+            background-color: var(--primary-color);
+            color: white !important;
+            border-radius: 50px;
+            padding: 8px 25px;
+            transition: transform 0.3s;
+        }
+
+        .btn-daftar:hover {
+            transform: translateY(-2px);
+            background-color: #003380;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 74, 173, 0.9), rgba(0, 30, 80, 0.9)), url('https://images.unsplash.com/photo-1427504746696-ea3093875715?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .breadcrumb { justify-content: center; background: transparent; }
+        .breadcrumb-item a { color: var(--secondary-color); text-decoration: none; }
+        .breadcrumb-item.active { color: rgba(255,255,255,0.7); }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-weight: 700;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary-color);
+            margin: 10px auto 0;
+        }
+
+        /* Jurusan Cards */
+        .jurusan-card {
+            border: none;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+            height: 100%;
+        }
+
+        .jurusan-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .jurusan-img {
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .jurusan-body {
+            padding: 25px;
+        }
+
+        /* Ekstrakurikuler List */
+        .ekskul-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            transition: 0.3s;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .ekskul-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .ekskul-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--light-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            margin-right: 15px;
+        }
+
+        /* Kalender Akademik */
+        .calendar-table thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .calendar-date {
+            width: 150px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        /* Footer */
+        footer { background-color: var(--dark-color); color: #bbb; padding-top: 60px; }
+        footer h5 { color: white; font-weight: 600; margin-bottom: 20px; }
+        footer a { color: #bbb; text-decoration: none; }
+        footer a:hover { color: var(--secondary-color); }
+        .social-icons a {
+            display: inline-flex; width: 40px; height: 40px;
+            background: rgba(255,255,255,0.1); color: white; border-radius: 50%;
+            align-items: center; justify-content: center; margin-right: 10px; transition: background 0.3s;
+        }
+        .social-icons a:hover { background: var(--primary-color); }
+        .copyright { background-color: #111; padding: 20px 0; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-graduation-cap me-2"></i>SMA Harapan Bangsa
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-link" href="profile.html">Profil</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="akademik.html">Akademik</a></li>
+                    <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri</a></li>
+                    <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="#" class="btn btn-daftar shadow-sm">Daftar Sekarang</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Akademik</h1>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
+                    <li class="breadcrumb-item active" aria-current="page">Akademik</li>
+                </ol>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Kurikulum Info -->
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h5 class="text-primary fw-bold text-uppercase">Sistem Pembelajaran</h5>
+                    <h2 class="fw-bold mb-4">Implementasi Kurikulum Merdeka</h2>
+                    <p class="lead text-dark">Kami menerapkan kurikulum yang berpusat pada peserta didik, memberikan fleksibilitas dalam pengembangan minat dan bakat.</p>
+                    <p class="text-secondary">Kurikulum Merdeka di SMA Harapan Bangsa dirancang untuk mengasah kemampuan berpikir kritis dan kreatif. Siswa diberikan kebebasan untuk memilih mata pelajaran pilihan yang sesuai dengan rencana karir masa depan mereka.</p>
+                    <a href="#" class="btn btn-outline-primary mt-3">Unduh Panduan Akademik <i class="fas fa-download ms-2"></i></a>
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0">
+                    <div class="accordion" id="accordionKurikulum">
+                        <div class="accordion-item border-0 shadow-sm mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    <i class="fas fa-book-open me-2 text-primary"></i> Proyek Penguatan Profil Pelajar Pancasila
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionKurikulum">
+                                <div class="accordion-body text-secondary">
+                                    Kegiatan berbasis proyek yang dirancang untuk menguatkan upaya pencapaian kompetensi dan karakter sesuai dengan profil pelajar Pancasila.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-sm mb-3">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    <i class="fas fa-laptop-code me-2 text-primary"></i> Pembelajaran Berbasis Digital
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionKurikulum">
+                                <div class="accordion-body text-secondary">
+                                    Setiap kelas dilengkapi dengan Smart TV dan akses internet berkecepatan tinggi. Kami menggunakan Learning Management System (LMS) terintegrasi.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item border-0 shadow-sm">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                                    <i class="fas fa-language me-2 text-primary"></i> Program Bilingual
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionKurikulum">
+                                <div class="accordion-body text-secondary">
+                                    Kelas khusus dengan pengantar Bahasa Inggris untuk mata pelajaran Matematika dan Sains, mempersiapkan siswa untuk kompetisi global.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Jurusan -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Program Peminatan</h2>
+                <p class="text-muted mt-2">Fokus studi untuk mempersiapkan karir masa depan</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- MIPA -->
+                <div class="col-md-4">
+                    <div class="card jurusan-card">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top jurusan-img" alt="MIPA">
+                        <div class="jurusan-body">
+                            <h4 class="card-title fw-bold">Matematika & Ilmu Alam (MIPA)</h4>
+                            <p class="card-text text-muted mb-4">Cocok untuk siswa yang berminat di bidang kedokteran, teknik, sains murni, dan teknologi.</p>
+                            <ul class="list-unstyled text-muted small">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Praktikum Laboratorium Intensif</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Klub Olimpiade Sains</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Kunjungan Industri Teknologi</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- IPS -->
+                <div class="col-md-4">
+                    <div class="card jurusan-card">
+                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top jurusan-img" alt="IPS">
+                        <div class="jurusan-body">
+                            <h4 class="card-title fw-bold">Ilmu Pengetahuan Sosial (IPS)</h4>
+                            <p class="card-text text-muted mb-4">Mempersiapkan siswa di bidang ekonomi, hukum, hubungan internasional, psikologi, dan bisnis.</p>
+                            <ul class="list-unstyled text-muted small">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Studi Lapangan Sosiologi</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Simulasi Bisnis & Saham</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Debat & Public Speaking</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bahasa -->
+                <div class="col-md-4">
+                    <div class="card jurusan-card">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" class="card-img-top jurusan-img" alt="Bahasa">
+                        <div class="jurusan-body">
+                            <h4 class="card-title fw-bold">Bahasa & Budaya</h4>
+                            <p class="card-text text-muted mb-4">Mendalami sastra dan bahasa asing seperti Inggris, Jepang, Jerman, dan Mandarin.</p>
+                            <ul class="list-unstyled text-muted small">
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Pertukaran Pelajar</li>
+                                <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Pementasan Teater & Seni</li>
+                                <li><i class="fas fa-check text-success me-2"></i> Native Speaker Class</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ekstrakurikuler -->
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="row">
+                <div class="col-lg-5 mb-4 mb-lg-0">
+                    <h5 class="text-primary fw-bold text-uppercase">Pengembangan Diri</h5>
+                    <h2 class="fw-bold mb-4">Ekstrakurikuler</h2>
+                    <p class="text-secondary">Kami memfasilitasi bakat siswa di luar akademik melalui lebih dari 20 kegiatan ekstrakurikuler pilihan.</p>
+                    <img src="https://images.unsplash.com/photo-1526232761682-d26e03ac148e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Ekskul" class="img-fluid rounded shadow mt-3">
+                </div>
+                <div class="col-lg-7 ps-lg-5">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="ekskul-item">
+                                <div class="ekskul-icon"><i class="fas fa-basketball-ball"></i></div>
+                                <div><h6 class="fw-bold mb-0">Basket & Futsal</h6><small class="text-muted">Olahraga</small></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="ekskul-item">
+                                <div class="ekskul-icon"><i class="fas fa-campground"></i></div>
+                                <div><h6 class="fw-bold mb-0">Pramuka & PMR</h6><small class="text-muted">Kepemimpinan</small></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="ekskul-item">
+                                <div class="ekskul-icon"><i class="fas fa-music"></i></div>
+                                <div><h6 class="fw-bold mb-0">Band & Paduan Suara</h6><small class="text-muted">Seni Musik</small></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="ekskul-item">
+                                <div class="ekskul-icon"><i class="fas fa-robot"></i></div>
+                                <div><h6 class="fw-bold mb-0">Robotic Club</h6><small class="text-muted">Teknologi</small></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="ekskul-item">
+                                <div class="ekskul-icon"><i class="fas fa-camera"></i></div>
+                                <div><h6 class="fw-bold mb-0">Fotografi & Jurnalistik</h6><small class="text-muted">Media</small></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="ekskul-item">
+                                <div class="ekskul-icon"><i class="fas fa-mosque"></i></div>
+                                <div><h6 class="fw-bold mb-0">Rohis & Rohkris</h6><small class="text-muted">Keagamaan</small></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="ekskul-item">
+                                <div class="ekskul-icon"><i class="fas fa-chess"></i></div>
+                                <div><h6 class="fw-bold mb-0">Catur & Bridge</h6><small class="text-muted">Strategi</small></div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="ekskul-item">
+                                <div class="ekskul-icon"><i class="fas fa-pencil-ruler"></i></div>
+                                <div><h6 class="fw-bold mb-0">KIR (Karya Ilmiah)</h6><small class="text-muted">Penelitian</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kalender Akademik -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="section-title">
+                <h2>Kalender Akademik</h2>
+                <p class="text-muted mt-2">Agenda kegiatan semester ganjil 2024/2025</p>
+            </div>
+
+            <div class="card border-0 shadow-sm overflow-hidden">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0 calendar-table">
+                        <thead>
+                            <tr>
+                                <th class="p-3 ps-4">Tanggal</th>
+                                <th class="p-3">Kegiatan</th>
+                                <th class="p-3">Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="ps-4"><span class="calendar-date">15 Juli 2024</span></td>
+                                <td class="fw-bold">Hari Pertama Masuk Sekolah</td>
+                                <td class="text-muted">Awal Tahun Ajaran Baru</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4"><span class="calendar-date">15-17 Juli 2024</span></td>
+                                <td class="fw-bold">MPLS</td>
+                                <td class="text-muted">Masa Pengenalan Lingkungan Sekolah</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4"><span class="calendar-date">17 Agustus 2024</span></td>
+                                <td class="fw-bold">HUT RI ke-79</td>
+                                <td class="text-muted">Upacara Bendera</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4"><span class="calendar-date">23-27 Sept 2024</span></td>
+                                <td class="fw-bold">Penilaian Tengah Semester (PTS)</td>
+                                <td class="text-muted">Ujian Tulis Berbasis Komputer</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4"><span class="calendar-date">2-13 Des 2024</span></td>
+                                <td class="fw-bold">Penilaian Akhir Semester (PAS)</td>
+                                <td class="text-muted">Evaluasi Semester Ganjil</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4"><span class="calendar-date">23 Des - 4 Jan</span></td>
+                                <td class="fw-bold">Libur Semester Ganjil</td>
+                                <td class="text-muted">Libur Akhir Tahun</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-primary rounded-pill px-4">Lihat Kalender Lengkap <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white"><i class="fas fa-graduation-cap me-2"></i>SMA Harapan Bangsa</h5>
+                    <p class="small">Mendidik dengan hati, mengajar dengan kompetensi. Bergabunglah bersama kami untuk masa depan yang lebih cerah.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="instagram.html"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5>Navigasi Cepat</h5>
+                    <ul class="list-unstyled text-muted">
+                        <li><a href="index.html">Beranda</a></li>
+                        <li><a href="profile.html">Profil Sekolah</a></li>
+                        <li><a href="akademik.html">Program Akademik</a></li>
+                        <li><a href="#">Info PPDB</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-12">
+                    <h5>Kontak Kami</h5>
+                    <ul class="list-unstyled text-muted">
+                        <li><i class="fas fa-map-marker-alt me-2 text-warning"></i> Jl. Pendidikan No. 123, Jakarta Selatan</li>
+                        <li><i class="fas fa-phone me-2 text-warning"></i> (021) 555-0123</li>
+                        <li><i class="fas fa-envelope me-2 text-warning"></i> info@smaharapanbangsa.sch.id</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="copyright text-center">
+            <div class="container">
+                <small>&copy; 2024 SMA Harapan Bangsa. All Rights Reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
